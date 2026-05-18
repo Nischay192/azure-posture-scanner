@@ -1,0 +1,40 @@
+# MENTEE | 2026
+# nsg_open_to_internet.yaml
+
+id: APS-002
+name: NSG Allows Sensitive Port From Internet
+service: network
+description: >
+  Detects Network Security Group rules that allow inbound traffic
+  from 0.0.0.0/0 (the entire internet) to a sensitive management
+  port such as RDP (3389), SSH (22), WinRM (5985/5986), or
+  database ports (1433, 3306, 5432). Exposing these ports to the
+  open internet is how most cloud VMs end up compromised.
+base_severity: High
+cis_reference: CIS Microsoft Azure Benchmark 6.1 - Ensure that RDP access from the Internet is evaluated and restricted
+real_world_reference: >
+  Microsoft's Digital Defense Report repeatedly identifies open
+  RDP and SSH as the top entry vector for ransomware against
+  cloud workloads. The 2019 BlueKeep vulnerability and the
+  ongoing Mirai variants targeting exposed SSH both depend on
+  this exact misconfiguration. Cryptominers on Azure VMs almost
+  always start with a public 3389 or 22.
+resource_fields:
+  resource_id: id
+  resource_name: name
+  resource_group: resource_group
+  nsg_name: nsg_name
+  port: destination_port_range
+  source: source_address_prefix
+exposure_field: destination_port_range
+exposure_bump_values:
+  - "3389"
+  - "22"
+  - "1433"
+  - "3306"
+  - "5432"
+recommended_actions:
+  - Restrict source_address_prefix to a specific corporate IP range or VPN CIDR
+  - Move administrative access to Azure Bastion instead of public ports
+  - Add a Just-in-Time VM access policy via Microsoft Defender for Cloud
+  - Tag the rule and assign an owner so it cannot be reopened without review

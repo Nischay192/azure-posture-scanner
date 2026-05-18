@@ -1,0 +1,26 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-web/providers/Microsoft.KeyVault/vaults/kv-prod-secrets",
+    "name": "kv-prod-secrets",
+    "resource_group": "rg-prod-web",
+    "vault_name": "kv-prod-secrets",
+    "enable_soft_delete": true,
+    "enable_purge_protection": false
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.KeyVault/vaults/kv-shared-tls",
+    "name": "kv-shared-tls",
+    "resource_group": "rg-shared",
+    "vault_name": "kv-shared-tls",
+    "enable_soft_delete": true,
+    "enable_purge_protection": true
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-payments/providers/Microsoft.KeyVault/vaults/kv-payments-prod",
+    "name": "kv-payments-prod",
+    "resource_group": "rg-payments",
+    "vault_name": "kv-payments-prod",
+    "enable_soft_delete": true,
+    "enable_purge_protection": false
+  }
+]

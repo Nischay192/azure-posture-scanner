@@ -1,0 +1,7 @@
+# MENTEE | 2026
+# config.yaml
+
+dry_run: true
+
+subscription_id: "REPLACE-WITH-YOUR-AZURE-SUBSCRIPTION-ID"
+tenant_id: "REPLACE-WITH-YOUR-TENANT-ID"

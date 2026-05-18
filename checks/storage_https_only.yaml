@@ -1,0 +1,31 @@
+# MENTEE | 2026
+# storage_https_only.yaml
+
+id: APS-003
+name: Storage Account Allows HTTP Traffic
+service: storage
+description: >
+  Detects Azure Storage accounts with the "Secure transfer
+  required" setting disabled, meaning clients can connect over
+  plain HTTP and credentials or blob contents can be observed in
+  transit by anyone on the network path.
+base_severity: Medium
+cis_reference: CIS Microsoft Azure Benchmark 3.1 - Ensure that 'Secure transfer required' is set to Enabled
+real_world_reference: >
+  Every cloud provider has spent the last decade rolling out
+  HTTPS-by-default for storage endpoints because cleartext
+  storage traffic leaks SAS tokens and account keys to any party
+  on the path - corporate proxies, hotel WiFi, hostile ISPs.
+  Defender for Cloud flags this as a regulatory finding under
+  PCI DSS, HIPAA, and the Azure Security Benchmark.
+resource_fields:
+  resource_id: id
+  resource_name: name
+  resource_group: resource_group
+  storage_account: storage_account_name
+  https_only: enable_https_traffic_only
+recommended_actions:
+  - Set `enable_https_traffic_only` to true on the storage account
+  - Audit any client applications still using HTTP and migrate them to HTTPS
+  - Rotate the storage account keys after enabling HTTPS in case they were observed in transit
+  - Add an Azure Policy that denies creation of storage accounts with the flag disabled

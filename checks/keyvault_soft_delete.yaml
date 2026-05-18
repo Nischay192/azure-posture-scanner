@@ -1,0 +1,32 @@
+# MENTEE | 2026
+# keyvault_soft_delete.yaml
+
+id: APS-004
+name: Key Vault Missing Soft Delete
+service: keyvault
+description: >
+  Detects Azure Key Vaults where soft delete is disabled. Without
+  soft delete, an attacker (or an intern with the wrong RBAC
+  role) can permanently delete every secret, key, and certificate
+  in the vault with a single command and there is no recovery.
+base_severity: High
+cis_reference: CIS Microsoft Azure Benchmark 8.4 - Ensure the key vault is recoverable (soft delete enabled)
+real_world_reference: >
+  Key Vault holds the secrets that everything else in the
+  subscription depends on - database connection strings, API
+  keys, TLS certificates. A single accidental or malicious
+  delete without soft delete enabled can take down every workload
+  that depends on those secrets, with no rollback. Soft delete
+  has been the documented default since 2020 specifically because
+  of how often this happened in practice.
+resource_fields:
+  resource_id: id
+  resource_name: name
+  resource_group: resource_group
+  vault_name: vault_name
+  soft_delete_enabled: enable_soft_delete
+recommended_actions:
+  - Enable soft delete on the vault (cannot be disabled once enabled, which is intentional)
+  - Set a retention period of 90 days (the maximum, and the regulated default)
+  - Review RBAC role assignments on the vault and remove any Owner or Contributor not strictly needed
+  - Add an Azure Policy that denies creation of any vault without soft delete enabled

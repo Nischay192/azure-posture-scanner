@@ -1,0 +1,34 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/a1111111-1111-1111-1111-111111111111",
+    "principal_id": "u1111111-1111-1111-1111-111111111111",
+    "principal_name": "carter.admin@contoso.onmicrosoft.com",
+    "principal_type": "User",
+    "role_definition_name": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/a2222222-2222-2222-2222-222222222222",
+    "principal_id": "u2222222-2222-2222-2222-222222222222",
+    "principal_name": "tier1ops@contoso.onmicrosoft.com",
+    "principal_type": "User",
+    "role_definition_name": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/a3333333-3333-3333-3333-333333333333",
+    "principal_id": "s3333333-3333-3333-3333-333333333333",
+    "principal_name": "terraform-deploy-sp",
+    "principal_type": "ServicePrincipal",
+    "role_definition_name": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/a4444444-4444-4444-4444-444444444444",
+    "principal_id": "u4444444-4444-4444-4444-444444444444",
+    "principal_name": "former.intern@contoso.onmicrosoft.com",
+    "principal_type": "User",
+    "role_definition_name": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000"
+  }
+]

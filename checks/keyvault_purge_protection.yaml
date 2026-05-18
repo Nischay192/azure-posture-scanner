@@ -1,0 +1,33 @@
+# MENTEE | 2026
+# keyvault_purge_protection.yaml
+
+id: APS-005
+name: Key Vault Missing Purge Protection
+service: keyvault
+description: >
+  Detects Azure Key Vaults where purge protection is disabled.
+  Soft delete alone is not enough - without purge protection, an
+  attacker who can delete the vault can also issue a purge call
+  that bypasses the soft delete retention window and removes
+  every secret immediately and permanently.
+base_severity: High
+cis_reference: CIS Microsoft Azure Benchmark 8.5 - Ensure the key vault has purge protection enabled
+real_world_reference: >
+  Purge protection exists specifically because soft delete by
+  itself is bypassable by anyone with Contributor on the vault.
+  Microsoft's own guidance for production workloads has required
+  purge protection since the Microsoft Storm-0558 incident
+  response work in 2023 highlighted how broad standing access in
+  a tenant lets an attacker erase forensic evidence in secrets
+  before the response team can collect it.
+resource_fields:
+  resource_id: id
+  resource_name: name
+  resource_group: resource_group
+  vault_name: vault_name
+  purge_protection_enabled: enable_purge_protection
+recommended_actions:
+  - Enable purge protection on the vault (once enabled it cannot be turned off, again on purpose)
+  - Combine with a 90 day soft delete retention period for the longest possible recovery window
+  - Restrict the Key Vault Contributor and Key Vault Administrator roles to a small named group
+  - Add an Azure Policy that denies any vault without purge protection

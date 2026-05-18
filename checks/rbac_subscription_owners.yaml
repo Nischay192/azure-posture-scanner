@@ -1,0 +1,40 @@
+# MENTEE | 2026
+# rbac_subscription_owners.yaml
+
+id: APS-006
+name: Excessive Subscription Owner Assignments
+service: authorization
+description: >
+  Flags every role assignment of the built-in Owner role at
+  subscription scope. Owner at the subscription gives full
+  control over every resource and every other role assignment
+  in the subscription. A healthy subscription has 2-3 owners
+  total - anything more is standing privilege that should be
+  moved to Privileged Identity Management with just-in-time
+  activation.
+base_severity: High
+cis_reference: CIS Microsoft Azure Benchmark 1.21 - Ensure that no custom subscription owner roles are created and that built-in Owner is used sparingly
+real_world_reference: >
+  Storm-0558's 2023 compromise of a Microsoft signing key was
+  amplified by the breadth of access that key implied across
+  tenants. Every postmortem on a major cloud breach in the last
+  five years - Storm-0558, SolarWinds / Nobelium, Lapsus$ -
+  surfaces the same root cause pattern: too many identities held
+  too much standing access, so a single credential compromise
+  cascaded into a tenant-wide incident. PIM and least privilege
+  are the answer.
+resource_fields:
+  resource_id: id
+  principal_id: principal_id
+  principal_name: principal_name
+  principal_type: principal_type
+  role: role_definition_name
+  scope: scope
+exposure_field: principal_type
+exposure_bump_values:
+  - ServicePrincipal
+recommended_actions:
+  - Move every standing Owner assignment into Privileged Identity Management with eligible activation
+  - Require MFA and an approval workflow for any PIM Owner activation
+  - Replace Service Principal Owner assignments with the narrowest built-in role that still works
+  - Schedule a quarterly access review on all Owner assignments at subscription scope

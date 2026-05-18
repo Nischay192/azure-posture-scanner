@@ -1,0 +1,26 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-web/providers/Microsoft.KeyVault/vaults/kv-prod-secrets",
+    "name": "kv-prod-secrets",
+    "resource_group": "rg-prod-web",
+    "vault_name": "kv-prod-secrets",
+    "enable_soft_delete": false,
+    "enable_purge_protection": false
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.KeyVault/vaults/kv-shared-tls",
+    "name": "kv-shared-tls",
+    "resource_group": "rg-shared",
+    "vault_name": "kv-shared-tls",
+    "enable_soft_delete": true,
+    "enable_purge_protection": true
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.KeyVault/vaults/kv-dev-sandbox",
+    "name": "kv-dev-sandbox",
+    "resource_group": "rg-dev",
+    "vault_name": "kv-dev-sandbox",
+    "enable_soft_delete": false,
+    "enable_purge_protection": false
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-web/providers/Microsoft.Storage/storageAccounts/contosoprodweb/blobServices/default/containers/customer-uploads",
+    "name": "customer-uploads",
+    "resource_group": "rg-prod-web",
+    "storage_account_name": "contosoprodweb",
+    "public_access": "Container"
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-marketing/providers/Microsoft.Storage/storageAccounts/contosomarketing/blobServices/default/containers/public-assets",
+    "name": "public-assets",
+    "resource_group": "rg-marketing",
+    "storage_account_name": "contosomarketing",
+    "public_access": "Blob"
+  }
+]

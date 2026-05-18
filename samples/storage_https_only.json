@@ -1,0 +1,23 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-web/providers/Microsoft.Storage/storageAccounts/contosolegacy",
+    "name": "contosolegacy",
+    "resource_group": "rg-prod-web",
+    "storage_account_name": "contosolegacy",
+    "enable_https_traffic_only": false
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-web/providers/Microsoft.Storage/storageAccounts/contosoprodweb",
+    "name": "contosoprodweb",
+    "resource_group": "rg-prod-web",
+    "storage_account_name": "contosoprodweb",
+    "enable_https_traffic_only": true
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-analytics/providers/Microsoft.Storage/storageAccounts/contosoanalytics",
+    "name": "contosoanalytics",
+    "resource_group": "rg-analytics",
+    "storage_account_name": "contosoanalytics",
+    "enable_https_traffic_only": false
+  }
+]

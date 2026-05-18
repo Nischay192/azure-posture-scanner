@@ -1,0 +1,35 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-web/providers/Microsoft.Network/networkSecurityGroups/nsg-prod-web/securityRules/allow-rdp-any",
+    "name": "allow-rdp-any",
+    "resource_group": "rg-prod-web",
+    "nsg_name": "nsg-prod-web",
+    "destination_port_range": "3389",
+    "source_address_prefix": "0.0.0.0/0",
+    "direction": "Inbound",
+    "access": "Allow",
+    "protocol": "Tcp"
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-data/providers/Microsoft.Network/networkSecurityGroups/nsg-data-tier/securityRules/allow-mssql-any",
+    "name": "allow-mssql-any",
+    "resource_group": "rg-data",
+    "nsg_name": "nsg-data-tier",
+    "destination_port_range": "1433",
+    "source_address_prefix": "Internet",
+    "direction": "Inbound",
+    "access": "Allow",
+    "protocol": "Tcp"
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-dev/securityRules/allow-ssh-bastion",
+    "name": "allow-ssh-bastion",
+    "resource_group": "rg-dev",
+    "nsg_name": "nsg-dev",
+    "destination_port_range": "22",
+    "source_address_prefix": "10.0.5.0/24",
+    "direction": "Inbound",
+    "access": "Allow",
+    "protocol": "Tcp"
+  }
+]

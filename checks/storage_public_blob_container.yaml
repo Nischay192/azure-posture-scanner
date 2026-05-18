@@ -1,0 +1,34 @@
+# MENTEE | 2026
+# storage_public_blob_container.yaml
+
+id: APS-001
+name: Public Blob Container
+service: storage
+description: >
+  Detects Azure Storage blob containers configured with public
+  access. Public containers expose every blob inside them to
+  anonymous readers on the internet, which is how leaked data
+  sets repeatedly end up indexed by search engines.
+base_severity: High
+cis_reference: CIS Microsoft Azure Benchmark 3.7 - Disable public network access for storage accounts
+real_world_reference: >
+  The 2022 BlueBleed leak exposed 2.4 TB of Microsoft customer
+  data because a single misconfigured Azure Blob Storage endpoint
+  allowed anonymous read access. The same pattern produced the
+  Booz Allen Hamilton, Accenture, and Microsoft Power Apps data
+  exposures in prior years. Public blob containers are one of the
+  most common and most expensive misconfigurations in cloud.
+resource_fields:
+  resource_id: id
+  resource_name: name
+  resource_group: resource_group
+  storage_account: storage_account_name
+  public_access: public_access
+exposure_field: public_access
+exposure_bump_values:
+  - Container
+recommended_actions:
+  - Set the container's public access level to Private (no anonymous access)
+  - Audit blob access logs for the affected container to determine prior exposure
+  - Enable Storage Analytics logging if not already on
+  - Add a deny-public-blob policy at the subscription level to prevent recurrence
